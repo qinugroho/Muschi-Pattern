@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muschi Pattern — Vintage Seamless Print Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,700&family=Inter:wght@400;500;600;700&family=Pacifico&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Fraunces', 'serif'],
+                        script: ['Pacifico', 'cursive'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        retro: {
+                            kraft: '#D5C199',
+                            parchment: '#DFCEAD',
+                            cream: '#EFE5CE',
+                            tomato: '#C83728',
+                            tomatoDark: '#A3271A',
+                            cobalt: '#2A4B9B',
+                            cobaltDark: '#1E3775',
+                            ochre: '#D89F2B',
+                            ink: '#2A211B',
+                            inkSoft: '#54453B',
+                        }
+                    },
+                    boxShadow: {
+                        'press': '2px 2px 0px #2A211B',
+                        'press-lg': '3px 3px 0px #2A211B',
+                        'press-sm': '1.5px 1.5px 0px #2A211B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dynamic viewport height & safe area support for mobile browsers */
+        body {
+            height: 100vh;
+            height: 100dvh;
+            padding-bottom: env(safe-area-inset-bottom);
+            overscroll-behavior: none;
+            background-color: #D5C199;
+            color: #2A211B;
+        }
+
+        /* Subtle paper grain overlay across the UI chrome */
+        .ui-paper-grain {
+            background-image: radial-gradient(rgba(42, 33, 27, 0.06) 1px, transparent 0),
+                              radial-gradient(rgba(255, 250, 240, 0.14) 1px, transparent 0);
+            background-size: 16px 16px;
+            background-position: 0 0, 8px 8px;
+        }
+
+        /* Vintage Letterpress Range Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+            touch-action: pan-y;
+            height: 28px;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #BFA87E;
+            height: 7px;
+            border-radius: 999px;
+            border: 1.5px solid #2A211B;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -9px;
+            background-color: #C83728;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            border: 2px solid #2A211B;
+            box-shadow: 1.5px 1.5px 0px #2A211B;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:active,
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            background-color: #D89F2B;
+        }
+        input[type="range"]::-moz-range-track {
+            background: #BFA87E;
+            height: 7px;
+            border-radius: 999px;
+            border: 1.5px solid #2A211B;
+        }
+        input[type="range"]::-moz-range-thumb {
+            background-color: #C83728;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            border: 2px solid #2A211B;
+            box-shadow: 1.5px 1.5px 0px #2A211B;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #DFCEAD;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8E795A;
+            border-radius: 3px;
+            border: 1px solid #2A211B;
+        }
+
+        /* Warm Parchment Checkerboard for Transparency Indicator */
+        .bg-checkerboard {
+            background-color: #EFE5CE;
+            background-image: 
+                linear-gradient(45deg, #DFCEAD 25%, transparent 25%), 
+                linear-gradient(-45deg, #DFCEAD 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #DFCEAD 75%), 
+                linear-gradient(-45deg, transparent 75%, #DFCEAD 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        .asset-thumb-bg {
+            background-color: #EFE5CE;
+            background-image: 
+                linear-gradient(45deg, #D5C199 25%, transparent 25%), 
+                linear-gradient(-45deg, #D5C199 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #D5C199 75%), 
+                linear-gradient(-45deg, transparent 75%, #D5C199 75%);
+            background-size: 10px 10px;
+            background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
+        }
+
+        /* Hard press active state for buttons */
+        .btn-press:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 0px 0px 0px #2A211B !important;
+        }
+    </style>
+</head>
+<body class="bg-retro-kraft ui-paper-grain text-retro-ink font-sans antialiased overflow-hidden select-none flex flex-col">
+
+    <!-- Top Vintage Tin-Can Label Header Bar -->
+    <header class="h-14 bg-retro-tomato border-b-2 border-retro-ink px-3 md:px-4 flex items-center justify-between z-30 shrink-0 relative">
+        <!-- Decorative Mustard Pin-stripe -->
+        <div class="absolute top-0 left-0 right-0 h-[3px] bg-retro-ochre border-b border-retro-ink/40"></div>
+
+        <div class="flex items-center gap-2.5">
+            <button id="toggleSidebarBtn" class="hidden md:flex p-2 rounded-lg bg-retro-cream text-retro-ink border-2 border-retro-ink shadow-press-sm btn-press transition-all" title="Toggle Press Deck">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+            <div class="flex items-center gap-2.5">
+                <!-- Cobalt Stamp Badge Logo ("M") -->
+                <div class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-retro-cobalt border-2 border-retro-ink shadow-press-sm flex items-center justify-center shrink-0">
+                    <span class="font-script text-retro-cream text-base md:text-lg leading-none -mt-0.5">M</span>
+                </div>
+                <div class="flex flex-col">
+                    <div class="flex items-baseline gap-1.5">
+                        <h1 class="font-script text-retro-cream text-lg md:text-xl tracking-wide leading-none drop-shadow-[1.5px_1.5px_0px_#2A211B]">Muschi Pattern</h1>
+                        <span class="hidden sm:inline-block px-1.5 py-0.5 text-[9px] font-mono font-bold uppercase tracking-widest bg-retro-ochre text-retro-ink border border-retro-ink rounded">Est. 1968</span>
+                    </div>
+                    <span class="hidden sm:inline text-[10px] font-mono uppercase tracking-wider text-retro-cream/90 mt-0.5">Condensed Seamless Print Press</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="flex items-center gap-1.5">
+            <button id="toggleBoundaryBtn" class="min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all bg-retro-cream text-retro-ink border-2 border-retro-ink shadow-press-sm btn-press" title="Toggle Repeating Tile Box">
+                <svg class="w-3.5 h-3.5 text-retro-cobalt" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                </svg>
+                <span>Tile Box</span>
+            </button>
+            <button id="resetAllBtn" class="min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-bold bg-retro-parchment hover:bg-retro-cream text-retro-ink border-2 border-retro-ink shadow-press-sm btn-press transition-all flex items-center gap-1" title="Reset Settings">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                <span class="hidden sm:inline">Reset</span>
+            </button>
+        </div>
+
+        <!-- Export Trigger -->
+        <div class="flex items-center gap-2">
+            <button id="quickExportHeaderBtn" class="min-h-[36px] px-3 md:px-4 py-1.5 rounded-lg bg-retro-ochre hover:bg-amber-400 text-retro-ink border-2 border-retro-ink text-xs font-extrabold uppercase tracking-wider shadow-press btn-press transition-all flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                <span>Export</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace Area: Vertical Split on Mobile (<768px), Horizontal Split on Desktop (>=768px) -->
+    <div class="flex-1 flex flex-col-reverse md:flex-row overflow-hidden relative">
+        
+        <!-- Control Deck (Bottom 53% on Mobile, Left 360px Sidebar on Desktop) -->
+        <aside id="sidebar" class="w-full md:w-[360px] h-[53%] md:h-full bg-retro-parchment ui-paper-grain border-t-2 md:border-t-0 md:border-r-2 border-retro-ink flex flex-col z-20 transition-all duration-300 ease-in-out shrink-0">
+            
+            <!-- Vintage Tab Bar (Motifs, Repeat, Style & Paper, Export) -->
+            <div class="grid grid-cols-4 border-b-2 border-retro-ink bg-retro-kraft p-1.5 gap-1.5 shrink-0">
+                <button data-tab="assets" class="tab-btn active min-h-[40px] py-1.5 px-1 rounded-lg text-xs font-extrabold uppercase tracking-tight border-2 border-retro-ink bg-retro-tomato text-retro-cream shadow-press-sm transition-all">
+                    Motifs
+                </button>
+                <button data-tab="layout" class="tab-btn min-h-[40px] py-1.5 px-1 rounded-lg text-xs font-extrabold uppercase tracking-tight border-2 border-retro-ink bg-retro-cream text-retro-ink hover:bg-white transition-all">
+                    Repeat
+                </button>
+                <button data-tab="style" class="tab-btn min-h-[40px] py-1.5 px-1 rounded-lg text-xs font-extrabold uppercase tracking-tight border-2 border-retro-ink bg-retro-cream text-retro-ink hover:bg-white transition-all">
+                    Paper
+                </button>
+                <button data-tab="export" class="tab-btn min-h-[40px] py-1.5 px-1 rounded-lg text-xs font-extrabold uppercase tracking-tight border-2 border-retro-ink bg-retro-cream text-retro-cobalt hover:bg-white transition-all">
+                    Export
+                </button>
+            </div>
+
+            <!-- Scrollable Control Panels -->
+            <div class="flex-1 overflow-y-auto p-3.5 md:p-4 space-y-5 pb-6">
+                
+                <!-- TAB 1: MOTIFS & UPLOAD -->
+                <div id="tab-assets" class="tab-content space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs font-serif font-bold uppercase tracking-wider text-retro-ink">Upload PNG Stamps</label>
+                            <span id="activeCountBadge" class="text-[11px] font-mono font-bold bg-retro-cobalt text-retro-cream border border-retro-ink px-2 py-0.5 rounded shadow-press-sm">4 Active</span>
+                        </div>
+                        <div id="dropZone" class="border-2 border-dashed border-retro-ink rounded-xl p-3.5 text-center cursor-pointer transition-all bg-retro-cream hover:bg-white group min-h-[82px] flex flex-col items-center justify-center shadow-press-sm">
+                            <input type="file" id="fileInput" accept="image/*" multiple class="hidden">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-retro-ochre border-2 border-retro-ink text-retro-ink flex items-center justify-center transition-transform group-hover:scale-105 shrink-0 shadow-press-sm">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                    </svg>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-xs font-bold text-retro-ink">Tap to add PNGs or drop here</p>
+                                    <p class="text-[11px] text-retro-inkSoft">Transparent cutouts work best on paper</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Asset Library List -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-serif font-bold uppercase tracking-wider text-retro-ink">Press Plate Motifs</span>
+                            <button id="restoreSamplesBtn" class="min-h-[30px] px-2.5 py-0.5 rounded bg-retro-cream border border-retro-ink text-[11px] font-bold text-retro-cobalt hover:bg-retro-ochre hover:text-retro-ink shadow-press-sm btn-press">
+                                + Retro Presets
+                            </button>
+                        </div>
+                        <div id="assetList" class="space-y-2.5">
+                            <!-- Dynamically populated asset cards -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: REPEAT LAYOUT & GEOMETRY -->
+                <div id="tab-layout" class="tab-content hidden space-y-5">
+                    <!-- Repeat Mode Selector -->
+                    <div>
+                        <label class="block text-xs font-serif font-bold uppercase tracking-wider text-retro-ink mb-2">Seamless Repeat Mode</label>
+                        <div class="grid grid-cols-2 gap-2" id="repeatModeGrid">
+                            <button data-mode="grid" class="mode-btn active min-h-[48px] p-2.5 rounded-xl border-2 border-retro-ink bg-retro-tomato text-retro-cream shadow-press-sm text-left transition-all">
+                                <div class="text-xs font-extrabold">Grid</div>
+                                <div class="text-[10px] opacity-90">Straight press block</div>
+                            </button>
+                            <button data-mode="brick" class="mode-btn min-h-[48px] p-2.5 rounded-xl border-2 border-retro-ink bg-retro-cream text-retro-ink hover:bg-white text-left transition-all">
+                                <div class="text-xs font-extrabold">Brick</div>
+                                <div class="text-[10px] text-retro-inkSoft">Horizontal half-step</div>
+                            </button>
+                            <button data-mode="halfdrop" class="mode-btn min-h-[48px] p-2.5 rounded-xl border-2 border-retro-ink bg-retro-cream text-retro-ink hover:bg-white text-left transition-all">
+                                <div class="text-xs font-extrabold">Half-Drop</div>
+                                <div class="text-[10px] text-retro-inkSoft">Vertical column shift</div>
+                            </button>
+                            <button data-mode="mirror" class="mode-btn min-h-[48px] p-2.5 rounded-xl border-2 border-retro-ink bg-retro-cream text-retro-ink hover:bg-white text-left transition-all">
+                                <div class="text-xs font-extrabold">Mirror</div>
+                                <div class="text-[10px] text-retro-inkSoft">Kaleidoscope flips</div>
+                            </button>
+                            <button data-mode="scatter" class="mode-btn col-span-2 min-h-[48px] p-2.5 rounded-xl border-2 border-retro-ink bg-retro-cream text-retro-ink hover:bg-white text-left transition-all flex items-center justify-between">
+                                <div>
+                                    <div class="text-xs font-extrabold">Organic Scatter</div>
+                                    <div class="text-[10px] text-retro-inkSoft">Toroidal wrap randomized placement</div>
+                                </div>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-retro-ochre border border-retro-ink text-retro-ink font-mono font-bold">SEEDED</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Scatter Seed Controls -->
+                    <div id="scatterControls" class="hidden p-3.5 rounded-xl bg-retro-cream border-2 border-retro-ink shadow-press-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-serif font-bold text-retro-ink">Scatter Controls</span>
+                            <button id="shuffleSeedBtn" class="min-h-[34px] px-3 py-1 rounded-lg bg-retro-cobalt hover:bg-retro-cobaltDark text-retro-cream border-2 border-retro-ink shadow-press-sm btn-press text-xs font-bold flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                                Shuffle Seed
+                            </button>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-0.5">
+                                <span class="font-semibold text-retro-ink">Density (Motifs/Tile)</span>
+                                <span id="scatterCountVal" class="font-mono font-bold text-retro-tomato">12</span>
+                            </div>
+                            <input type="range" id="scatterCount" min="4" max="32" value="12" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-0.5">
+                                <span class="font-semibold text-retro-ink">Scale Variation</span>
+                                <span id="scatterScaleVarVal" class="font-mono font-bold text-retro-tomato">35%</span>
+                            </div>
+                            <input type="range" id="scatterScaleVar" min="0" max="80" value="35" class="w-full">
+                        </div>
+                    </div>
+
+                    <!-- Tile Dimensions & Spacing -->
+                    <div class="space-y-3 p-3.5 rounded-xl bg-retro-cream border-2 border-retro-ink shadow-press-sm">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-serif font-bold uppercase tracking-wider text-retro-ink">Tile & Motif Scale</label>
+                            <button data-reset="tile" class="reset-group-btn min-h-[26px] px-2 rounded bg-retro-parchment border border-retro-ink text-[10px] font-bold text-retro-ink hover:bg-retro-ochre">Reset</button>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-0.5">
+                                <span class="font-semibold text-retro-ink">Base Tile Size</span>
+                                <span id="tileSizeVal" class="font-mono font-bold text-retro-tomato">256 px</span>
+                            </div>
+                            <input type="range" id="tileSize" min="128" max="512" step="16" value="256" class="w-full">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-0.5">
+                                <span class="font-semibold text-retro-ink">Motif Scale</span>
+                                <span id="globalScaleVal" class="font-mono font-bold text-retro-tomato">65%</span>
+                            </div>
+                            <input type="range" id="globalScale" min="15" max="180" value="65" class="w-full">
+                        </div>
+                    </div>
+
+                    <!-- Rotation Controls -->
+                    <div class="space-y-3 p-3.5 rounded-xl bg-retro-cream border-2 border-retro-ink shadow-press-sm">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-serif font-bold uppercase tracking-wider text-retro-ink">Stamp Rotation</label>
+                            <button data-reset="rotation" class="reset-group-btn min-h-[26px] px-2 rounded bg-retro-parchment border border-retro-ink text-[10px] font-bold text-retro-ink hover:bg-retro-ochre">Reset</button>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-0.5">
+                                <span class="font-semibold text-retro-ink">Angle</span>
+                                <span id="rotationVal" class="font-mono font-bold text-retro-tomato">0°</span>
+                            </div>
+                            <input type="range" id="rotation" min="0" max="360" value="0" class="w-full">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-retro-ink mb-1.5">Rotation Pattern</label>
+                            <select id="rotationMode" class="w-full min-h-[42px] bg-retro-parchment border-2 border-retro-ink rounded-lg px-3 py-2 text-xs font-bold text-retro-ink focus:outline-none">
+                                <option value="fixed">Uniform (Fixed Angle)</option>
+                                <option value="alternate90">Alternating (+90° Step)</option>
+                                <option value="alternate180">Alternating Flip (180°)</option>
+                                <option value="random">Random / Organic Jitter</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Fine-Tune Offset X / Y -->
+                    <div class="space-y-3 p-3.5 rounded-xl bg-retro-cream border-2 border-retro-ink shadow-press-sm">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-serif font-bold uppercase tracking-wider text-retro-ink">Phase Offset</label>
+                            <button data-reset="offset" class="reset-group-btn min-h-[26px] px-2 rounded bg-retro-parchment border border-retro-ink text-[10px] font-bold text-retro-ink hover:bg-retro-ochre">Center</button>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-0.5">
+                                <span class="font-semibold text-retro-ink">Offset X</span>
+                                <span id="offsetXVal" class="font-mono font-bold text-retro-tomato">0%</span>
+                            </div>
+                            <input type="range" id="offsetX" min="-50" max="50" value="0" class="w-full">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-0.5">
+                                <span class="font-semibold text-retro-ink">Offset Y</span>
+                                <span id="offsetYVal" class="font-mono font-bold text-retro-tomato">0%</span>
+                            </div>
+                            <input type="range" id="offsetY" min="-50" max="50" value="0" class="w-full">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: STYLE & VINTAGE PAPER TEXTURE -->
+                <div id="tab-style" class="tab-content hidden space-y-4">
+                    
+                    <!-- Vintage Paper Grain & Ink Distress Toggle (Seamless!) -->
+                    <div class="p-3.5 rounded-xl bg-retro-cream border-2 border-retro-ink shadow-press-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-xs font-serif font-bold text-retro-ink flex items-center gap-1.5">
+                                    <span>Vintage Paper Grain & Distress</span>
+                                    <span class="px-1.5 py-0.5 text-[9px] font-mono font-bold uppercase bg-retro-ochre border border-retro-ink rounded">Seamless</span>
+                                </div>
+                                <div class="text-[11px] text-retro-inkSoft mt-0.5">Tactile kraft fibers & worn letterpress ink</div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer p-1">
+                                <input type="checkbox" id="vintageTextureToggle" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-retro-kraft border-2 border-retro-ink rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[6px] after:left-[6px] after:bg-retro-cream after:border-2 after:border-retro-ink after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-retro-tomato"></div>
+                            </label>
+                        </div>
+
+                        <div id="textureIntensityRow">
+                            <div class="flex justify-between text-xs mb-0.5">
+                                <span class="font-semibold text-retro-ink">Grain & Ink Wear Intensity</span>
+                                <span id="textureIntensityVal" class="font-mono font-bold text-retro-tomato">55%</span>
+                            </div>
+                            <input type="range" id="textureIntensity" min="10" max="100" value="55" class="w-full">
+                        </div>
+                    </div>
+
+                    <!-- Transparent Background Toggle -->
+                    <div class="p-3.5 rounded-xl bg-retro-cream border-2 border-retro-ink shadow-press-sm flex items-center justify-between min-h-[54px]">
+                        <div>
+                            <div class="text-xs font-serif font-bold text-retro-ink">Transparent Paper Stock</div>
+                            <div class="text-[11px] text-retro-inkSoft mt-0.5">Export PNG with alpha transparency</div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer p-1">
+                            <input type="checkbox" id="transparentBgToggle" class="sr-only peer">
+                            <div class="w-11 h-6 bg-retro-kraft border-2 border-retro-ink rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[6px] after:left-[6px] after:bg-retro-cream after:border-2 after:border-retro-ink after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-retro-cobalt"></div>
+                        </label>
+                    </div>
+
+                    <!-- Paper Stock Color Picker & Swatches -->
+                    <div id="bgColorSection" class="p-3.5 rounded-xl bg-retro-cream border-2 border-retro-ink shadow-press-sm space-y-4 transition-opacity">
+                        <div>
+                            <label class="block text-xs font-serif font-bold uppercase tracking-wider text-retro-ink mb-2">Paper Stock Color</label>
+                            <div class="flex items-center gap-2.5">
+                                <input type="color" id="bgColorPicker" value="#D5C199" class="w-12 h-11 rounded-lg bg-transparent border-2 border-retro-ink cursor-pointer p-0.5 shadow-press-sm">
+                                <input type="text" id="bgColorHex" value="#D5C199" maxlength="7" class="flex-1 min-h-[44px] bg-retro-parchment border-2 border-retro-ink rounded-lg px-3 py-2 text-xs font-mono font-bold uppercase text-retro-ink focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Curated Muschimeister Retro Swatches -->
+                        <div>
+                            <label class="block text-xs font-serif font-bold uppercase tracking-wider text-retro-ink mb-2">Muschi Tin-Can Swatches</label>
+                            <div class="grid grid-cols-6 gap-2" id="paletteGrid">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview Helpers -->
+                    <div class="p-3.5 rounded-xl bg-retro-cream border-2 border-retro-ink shadow-press-sm">
+                        <label class="flex items-center justify-between text-xs min-h-[36px] cursor-pointer">
+                            <span class="font-bold text-retro-ink">Highlight Repeating Tile Box</span>
+                            <input type="checkbox" id="sidebarBoundaryCheck" checked class="w-5 h-5 rounded border-2 border-retro-ink accent-retro-tomato cursor-pointer">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- TAB 4: COMPACT SEAMLESS EXPORT -->
+                <div id="tab-export" class="tab-content hidden space-y-4">
+                    <!-- Option 1: Compact Single Seamless Tile -->
+                    <div class="p-3.5 rounded-xl bg-retro-cream border-2 border-retro-ink shadow-press space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h4 class="text-xs font-serif font-extrabold text-retro-ink flex items-center gap-1.5">
+                                    <span>Compact Seamless Tile</span>
+                                    <span class="px-1.5 py-0.5 text-[9px] font-mono font-bold uppercase rounded bg-retro-ochre text-retro-ink border border-retro-ink">100% Loop</span>
+                                </h4>
+                                <p class="text-[11px] text-retro-inkSoft mt-1">Edge-matched repeating tile with seamless paper grain for web & print.</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5" id="tileSizePresetGroup">
+                            <button data-tilesize="256" class="tile-export-preset active min-h-[40px] rounded-lg border-2 border-retro-ink bg-retro-tomato text-retro-cream shadow-press-sm text-xs font-mono font-bold">256×256</button>
+                            <button data-tilesize="512" class="tile-export-preset min-h-[40px] rounded-lg border-2 border-retro-ink bg-retro-parchment text-retro-ink text-xs font-mono font-bold">512×512</button>
+                            <button data-tilesize="1024" class="tile-export-preset min-h-[40px] rounded-lg border-2 border-retro-ink bg-retro-parchment text-retro-ink text-xs font-mono font-bold">1024×1024</button>
+                        </div>
+                        <div class="flex gap-2">
+                            <button id="downloadTileBtn" class="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-retro-tomato hover:bg-retro-tomatoDark text-retro-cream border-2 border-retro-ink shadow-press btn-press text-xs font-extrabold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                </svg>
+                                <span>Save Seamless Tile</span>
+                            </button>
+                            <button id="shareTileBtn" class="hidden min-h-[44px] px-3.5 rounded-xl bg-retro-cobalt hover:bg-retro-cobaltDark border-2 border-retro-ink shadow-press btn-press text-retro-cream text-xs font-extrabold uppercase items-center justify-center gap-1.5" title="Share Tile PNG">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                                </svg>
+                                <span>Share</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Option 2: Tiled Wallpaper / Sheet -->
+                    <div class="p-3.5 rounded-xl bg-retro-cream border-2 border-retro-ink shadow-press space-y-3">
+                        <div>
+                            <h4 class="text-xs font-serif font-extrabold text-retro-ink">Tiled Wallpaper / Print Sheet</h4>
+                            <p class="text-[11px] text-retro-inkSoft mt-0.5">Pre-tiled poster sheet ready for mobile lockscreens.</p>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <select id="sheetPresetSelect" class="w-full min-h-[42px] bg-retro-parchment border-2 border-retro-ink rounded-lg px-3 py-2 text-xs font-bold text-retro-ink focus:outline-none">
+                                <option value="1080x1920">1080 × 1920 (Phone Wallpaper)</option>
+                                <option value="1080x1080">1080 × 1080 (Square Label)</option>
+                                <option value="1920x1080">1920 × 1080 (Desktop HD)</option>
+                                <option value="custom">Custom Dimensions...</option>
+                            </select>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[10px] font-mono font-bold uppercase text-retro-inkSoft mb-1">Width (px)</label>
+                                    <input type="number" id="exportWidth" value="1080" min="64" max="4096" class="w-full min-h-[40px] bg-retro-parchment border-2 border-retro-ink rounded-lg px-3 py-1.5 text-xs font-mono font-bold text-retro-ink">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-mono font-bold uppercase text-retro-inkSoft mb-1">Height (px)</label>
+                                    <input type="number" id="exportHeight" value="1920" min="64" max="4096" class="w-full min-h-[40px] bg-retro-parchment border-2 border-retro-ink rounded-lg px-3 py-1.5 text-xs font-mono font-bold text-retro-ink">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="downloadSheetBtn" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-retro-ochre hover:bg-amber-400 border-2 border-retro-ink shadow-press btn-press text-retro-ink text-xs font-extrabold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>Download Tiled Sheet PNG</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Sidebar Footer Info (Desktop) -->
+            <div class="hidden md:flex p-3 border-t-2 border-retro-ink bg-retro-kraft text-[11px] font-mono font-bold text-retro-ink items-center justify-between shrink-0">
+                <span id="tileResolutionLabel">Tile: 256 × 256 px</span>
+                <span class="text-retro-cobalt">● SEAMLESS WRAP</span>
+            </div>
+        </aside>
+
+        <!-- Main Interactive Canvas Area (Top 47% on Mobile, Full Flex on Desktop) -->
+        <main id="canvasContainer" class="flex-1 h-[47%] md:h-full relative bg-checkerboard overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing touch-none">
+            
+            <!-- The Interactive Pattern Canvas -->
+            <canvas id="patternCanvas" class="block w-full h-full"></canvas>
+
+            <!-- Top-Left Live Seamless & Paper Grain Quick Pill -->
+            <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
+                <div class="bg-retro-cream border-2 border-retro-ink px-2.5 py-1 rounded-lg text-[10px] md:text-[11px] font-mono font-bold text-retro-ink flex items-center gap-1.5 shadow-press-sm pointer-events-none">
+                    <span class="w-2 h-2 rounded-full bg-retro-tomato border border-retro-ink"></span>
+                    <span id="mobileTileBadge">256×256 Seamless</span>
+                </div>
+                <button id="quickGrainPillBtn" class="bg-retro-ochre border-2 border-retro-ink px-2.5 py-1 rounded-lg text-[10px] md:text-[11px] font-mono font-bold text-retro-ink shadow-press-sm btn-press flex items-center gap-1" title="Toggle Vintage Paper Grain">
+                    <span>Grain: ON</span>
+                </button>
+            </div>
+
+            <!-- Floating Bottom Viewport Toolbar (Zoom & Pan Reset) -->
+            <div class="absolute bottom-3 md:bottom-5 left-1/2 -translate-x-1/2 bg-retro-cream border-2 border-retro-ink px-2 py-1 rounded-xl shadow-press-lg flex items-center gap-1 z-10">
+                <button id="zoomOutBtn" class="min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg text-retro-ink hover:bg-retro-parchment font-bold transition-colors" title="Zoom Out">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 12H4"></path>
+                    </svg>
+                </button>
+                <span id="zoomLevelText" class="text-xs font-mono font-bold text-retro-ink w-11 text-center">100%</span>
+                <button id="zoomInBtn" class="min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg text-retro-ink hover:bg-retro-parchment font-bold transition-colors" title="Zoom In">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </button>
+                <div class="w-[2px] h-4 bg-retro-ink/30 mx-0.5"></div>
+                <button id="resetViewBtn" class="min-h-[34px] px-2.5 rounded-lg text-[11px] font-mono font-bold uppercase text-retro-cobalt hover:bg-retro-parchment transition-colors" title="Reset Zoom & Pan (or Double-Tap Canvas)">
+                    Fit
+                </button>
+            </div>
+
+            <!-- Helpful Vintage Stamp Hint Pill -->
+            <div class="hidden sm:flex absolute top-3 right-3 bg-retro-cream border-2 border-retro-ink px-3 py-1 rounded-lg text-[11px] font-mono font-bold text-retro-ink items-center gap-2 pointer-events-none shadow-press-sm">
+                <span>Drag, pinch, or double-tap to inspect</span>
+            </div>
+        </main>
+    </div>
+
+    <!-- Non-blocking Vintage Toast Notification -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 bg-retro-ink border-2 border-retro-ochre text-retro-cream px-4 py-2 rounded-xl shadow-press-lg text-xs font-mono font-bold flex items-center gap-2 z-50 -translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
+        <span class="w-2.5 h-2.5 rounded-full bg-retro-ochre"></span>
+        <span id="toastMsg">Muschi tile saved!</span>
+    </div>
+
+    <script>
+        /**
+         * Muschi Pattern — Vintage Letterpress & Tin-Can Seamless Pattern Studio
+         * Toroidal 3x3 wrap-around motif placement + seamless toroidal paper grain & ink distress.
+         */
+
+        // ==========================================
+        // 1. STATE MANAGEMENT
+        // ==========================================
+        const state = {
+            assets: [], // { id, name, img, active, scale }
+            repeatMode: 'grid', // 'grid' | 'brick' | 'halfdrop' | 'mirror' | 'scatter'
+            tileSize: 256,
+            exportTileSize: 256, // Compact default: 256x256 px
+            globalScale: 0.65,
+            rotation: 0,
+            rotationMode: 'fixed', // 'fixed' | 'alternate90' | 'alternate180' | 'random'
+            offsetX: 0, // -50 to 50 (%)
+            offsetY: 0, // -50 to 50 (%)
+            bgColor: '#D5C199', // Warm Kraft Parchment default
+            transparentBg: false,
+            showTileBoundary: true,
+            // Vintage paper grain & worn ink overlay
+            vintageTexture: true,
+            textureIntensity: 0.55,
+            // Scatter mode specifics
+            scatterSeed: 1968,
+            scatterCount: 12,
+            scatterScaleVar: 0.35,
+            // Viewport camera
+            zoom: 1.0,
+            panX: 0,
+            panY: 0
+        };
+
+        // Extracted from the Muschimeister reference sheets + mid-century tin-can inks
+        const curatedPalettes = [
+            { hex: '#D5C199', name: 'Kraft Paper' },
+            { hex: '#DFCEAD', name: 'Warm Parchment' },
+            { hex: '#EFE5CE', name: 'Label Cream' },
+            { hex: '#C83728', name: 'Tomato Vermilion' },
+            { hex: '#2A4B9B', name: 'Cobalt Stamp' },
+            { hex: '#D89F2B', name: 'Mustard Ochre' },
+            { hex: '#5E6B3C', name: 'Olive Tin' },
+            { hex: '#2A211B', name: 'Espresso Ink' },
+            { hex: '#B85A3A', name: 'Terracotta' },
+            { hex: '#3B6E6C', name: 'Teal Enamel' },
+            { hex: '#E3B89A', name: 'Peach Newsprint' },
+            { hex: '#1B2838', name: 'Midnight Press' }
+        ];
+
+        // ==========================================
+        // 2. SEAMLESS TOROIDAL PAPER GRAIN & INK DISTRESS GENERATOR
+        // ==========================================
+        // Generates a 128x128 tileable paper fiber & distressed ink texture once,
+        // which repeats seamlessly across any tile size without ever creating edge seams.
+        const seamlessGrainTile = (() => {
+            const size = 128;
+            const c = document.createElement('canvas');
+            c.width = size;
+            c.height = size;
+            const gctx = c.getContext('2d');
+            const imgData = gctx.createImageData(size, size);
+            const data = imgData.data;
+
+            // Deterministic PRNG for repeatable organic paper grain
+            let s = 918273;
+            const rand = () => {
+                s = (s * 1664525 + 1013904223) % 4294967296;
+                return s / 4294967296;
+            };
+
+            // Precompute periodic horizontal & vertical wave fibers (period = 128px => 100% seamless!)
+            for (let y = 0; y < size; y++) {
+                const ny = (y / size) * Math.PI * 2;
+                const horizontalWave = Math.sin(ny * 14) * 0.5 + Math.cos(ny * 29 + 1.2) * 0.5;
+                for (let x = 0; x < size; x++) {
+                    const nx = (x / size) * Math.PI * 2;
+                    const idx = (y * size + x) * 4;
+
+                    // Periodic woven paper ridge + fine organic speckle
+                    const weave = Math.sin(nx * 6 + horizontalWave * 1.4) * 0.45 + horizontalWave * 0.55;
+                    const grain = (rand() - 0.5) * 1.3;
+                    const speck = rand();
+
+                    if (speck > 0.986) {
+                        // Subtle worn paper/ink fleck
+                        data[idx] = 248;
+                        data[idx + 1] = 238;
+                        data[idx + 2] = 214;
+                        data[idx + 3] = 52;
+                    } else if (speck < 0.012) {
+                        // Dark espresso pulp fiber
+                        data[idx] = 42;
+                        data[idx + 1] = 33;
+                        data[idx + 2] = 27;
+                        data[idx + 3] = 44;
+                    } else {
+                        const val = weave + grain;
+                        if (val > 0) {
+                            data[idx] = 255;
+                            data[idx + 1] = 248;
+                            data[idx + 2] = 232;
+                            data[idx + 3] = Math.min(48, Math.round(val * 24));
+                        } else {
+                            data[idx] = 42;
+                            data[idx + 1] = 33;
+                            data[idx + 2] = 27;
+                            data[idx + 3] = Math.min(54, Math.round(-val * 28));
+                        }
+                    }
+                }
+            }
+            gctx.putImageData(imgData, 0, 0);
+            return c;
+        })();
+
+        // ==========================================
+        // 3. BUILT-IN RETRO REFERENCE MOTIFS (INSPIRED BY MUSCHIMEISTER)
+        // ==========================================
+        function createSampleSvgImage(svgContent) {
+            return new Promise((resolve) => {
+                const svgBlob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(svgBlob);
+                const img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    resolve(img);
+                };
+                img.src = url;
+            });
+        }
+
+        function optimizeUploadedImage(rawImg, maxDimension = 640) {
+            return new Promise((resolve) => {
+                const w = rawImg.naturalWidth || rawImg.width;
+                const h = rawImg.naturalHeight || rawImg.height;
+                if (w <= maxDimension && h <= maxDimension) {
+                    resolve(rawImg);
+                    return;
+                }
+                const ratio = Math.min(maxDimension / w, maxDimension / h);
+                const targetW = Math.round(w * ratio);
+                const targetH = Math.round(h * ratio);
+
+                const tmpCanvas = document.createElement('canvas');
+                tmpCanvas.width = targetW;
+                tmpCanvas.height = targetH;
+                const tmpCtx = tmpCanvas.getContext('2d');
+                tmpCtx.imageSmoothingEnabled = true;
+                tmpCtx.imageSmoothingQuality = 'high';
+                tmpCtx.drawImage(rawImg, 0, 0, targetW, targetH);
+
+                const optimized = new Image();
+                optimized.onload = () => resolve(optimized);
+                optimized.src = tmpCanvas.toDataURL('image/png');
+            });
+        }
+
+        const sampleDefinitions = [
+            {
+                name: 'Muschi "M" Stamp',
+                svg: `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="82" fill="#2A4B9B"/>
+                    <circle cx="100" cy="100" r="73" fill="none" stroke="#DFCEAD" stroke-width="3" stroke-dasharray="6 4" opacity="0.65"/>
+                    <path d="M56 128 C52 134, 62 138, 66 130 L74 74 L100 112 L126 74 L134 130 C136 138, 146 134, 144 126" fill="none" stroke="#DFCEAD" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>`
+            },
+            {
+                name: 'Ochre Sun Disc',
+                svg: `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="78" fill="#D89F2B"/>
+                    <circle cx="100" cy="100" r="54" fill="#C83728" opacity="0.22"/>
+                    <path d="M100 32 L111 76 L154 62 L124 96 L160 124 L115 122 L120 166 L96 128 L62 158 L78 115 L36 106 L78 88 L56 48 L94 74 Z" fill="#EFE5CE"/>
+                </svg>`
+            },
+            {
+                name: 'Cobalt Checker Block',
+                svg: `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+                    <rect x="28" y="28" width="66" height="66" fill="#2A4B9B"/>
+                    <rect x="106" y="106" width="66" height="66" fill="#2A4B9B"/>
+                    <rect x="106" y="28" width="66" height="66" fill="#C83728" opacity="0.85"/>
+                    <rect x="28" y="106" width="66" height="66" fill="#D89F2B" opacity="0.9"/>
+                </svg>`
+            },
+            {
+                name: 'Tomato Can Stripe',
+                svg: `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+                    <rect x="34" y="24" width="26" height="152" rx="2" fill="#C83728"/>
+                    <rect x="87" y="24" width="26" height="152" rx="2" fill="#C83728"/>
+                    <rect x="140" y="24" width="26" height="152" rx="2" fill="#C83728"/>
+                    <rect x="24" y="144" width="152" height="12" fill="#2A4B9B"/>
+                </svg>`
+            }
+        ];
+
+        async function loadBuiltInSamples() {
+            for (const item of sampleDefinitions) {
+                const img = await createSampleSvgImage(item.svg);
+                state.assets.push({
+                    id: 'sample_' + Math.random().toString(36).substr(2, 9),
+                    name: item.name,
+                    img: img,
+                    active: true,
+                    scale: 1.0
+                });
+            }
+            renderAssetList();
+            requestRender();
+        }
+
+        // ==========================================
+        // 4. DETERMINISTIC PRNG
+        // ==========================================
+        function mulberry32(seed) {
+            return function() {
+                let t = seed += 0x6D2B79F5;
+                t = Math.imul(t ^ t >>> 15, t | 1);
+                t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+                return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            };
+        }
+
+        // ==========================================
+        // 5. CORE SEAMLESS TILE RENDERING ENGINE
+        // ==========================================
+        function renderSingleTile(ctx, tileW, tileH) {
+            ctx.clearRect(0, 0, tileW, tileH);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            if (!state.transparentBg) {
+                ctx.fillStyle = state.bgColor;
+                ctx.fillRect(0, 0, tileW, tileH);
+            }
+
+            const activeAssets = state.assets.filter(a => a.active);
+            if (activeAssets.length > 0) {
+                const offX = (state.offsetX / 100) * tileW;
+                const offY = (state.offsetY / 100) * tileH;
+                const baseRotRad = (state.rotation * Math.PI) / 180;
+
+                // Toroidal 3x3 wrap-around drawing ensures 100% mathematical seamless edges
+                const drawWrappedElement = (asset, cx, cy, scaleMult, rotRad, flipX = false, flipY = false) => {
+                    const maxDim = Math.max(asset.img.width, asset.img.height) || 100;
+                    const targetSize = (Math.min(tileW, tileH) * 0.65) * state.globalScale * asset.scale * scaleMult;
+                    const drawW = (asset.img.width / maxDim) * targetSize;
+                    const drawH = (asset.img.height / maxDim) * targetSize;
+
+                    const wrappedX = ((cx % tileW) + tileW) % tileW;
+                    const wrappedY = ((cy % tileH) + tileH) % tileH;
+
+                    for (let dx = -1; dx <= 1; dx++) {
+                        for (let dy = -1; dy <= 1; dy++) {
+                            const px = wrappedX + dx * tileW;
+                            const py = wrappedY + dy * tileH;
+
+                            const bound = Math.max(drawW, drawH) * 0.85;
+                            if (px + bound < 0 || px - bound > tileW || py + bound < 0 || py - bound > tileH) {
+                                continue;
+                            }
+
+                            ctx.save();
+                            ctx.translate(px, py);
+                            ctx.rotate(rotRad);
+                            ctx.scale(flipX ? -1 : 1, flipY ? -1 : 1);
+                            ctx.drawImage(asset.img, -drawW / 2, -drawH / 2, drawW, drawH);
+                            ctx.restore();
+                        }
+                    }
+                };
+
+                const getRotationForIndex = (idx, randFn) => {
+                    if (state.rotationMode === 'fixed') return baseRotRad;
+                    if (state.rotationMode === 'alternate90') return baseRotRad + (idx % 4) * (Math.PI / 2);
+                    if (state.rotationMode === 'alternate180') return baseRotRad + (idx % 2) * Math.PI;
+                    if (state.rotationMode === 'random') return baseRotRad + randFn() * Math.PI * 2;
+                    return baseRotRad;
+                };
+
+                const rand = mulberry32(state.scatterSeed);
+
+                if (state.repeatMode === 'grid') {
+                    const asset = activeAssets[0];
+                    const rot = getRotationForIndex(0, rand);
+                    drawWrappedElement(asset, tileW * 0.5 + offX, tileH * 0.5 + offY, 1.0, rot);
+                } 
+                else if (state.repeatMode === 'brick') {
+                    const positions = [
+                        { x: 0.25 * tileW, y: 0.25 * tileH, idx: 0 },
+                        { x: 0.75 * tileW, y: 0.25 * tileH, idx: 1 },
+                        { x: 0.50 * tileW, y: 0.75 * tileH, idx: 2 },
+                        { x: 0.00 * tileW, y: 0.75 * tileH, idx: 3 }
+                    ];
+                    positions.forEach((pos) => {
+                        const asset = activeAssets[pos.idx % activeAssets.length];
+                        const rot = getRotationForIndex(pos.idx, rand);
+                        drawWrappedElement(asset, pos.x + offX, pos.y + offY, 0.65, rot);
+                    });
+                } 
+                else if (state.repeatMode === 'halfdrop') {
+                    const positions = [
+                        { x: 0.25 * tileW, y: 0.25 * tileH, idx: 0 },
+                        { x: 0.25 * tileW, y: 0.75 * tileH, idx: 1 },
+                        { x: 0.75 * tileW, y: 0.50 * tileH, idx: 2 },
+                        { x: 0.75 * tileW, y: 0.00 * tileH, idx: 3 }
+                    ];
+                    positions.forEach((pos) => {
+                        const asset = activeAssets[pos.idx % activeAssets.length];
+                        const rot = getRotationForIndex(pos.idx, rand);
+                        drawWrappedElement(asset, pos.x + offX, pos.y + offY, 0.65, rot);
+                    });
+                } 
+                else if (state.repeatMode === 'mirror') {
+                    const quads = [
+                        { x: 0.25 * tileW, y: 0.25 * tileH, fx: false, fy: false, idx: 0 },
+                        { x: 0.75 * tileW, y: 0.25 * tileH, fx: true,  fy: false, idx: 1 },
+                        { x: 0.25 * tileW, y: 0.75 * tileH, fx: false, fy: true,  idx: 2 },
+                        { x: 0.75 * tileW, y: 0.75 * tileH, fx: true,  fy: true,  idx: 3 }
+                    ];
+                    quads.forEach((q) => {
+                        const asset = activeAssets[q.idx % activeAssets.length];
+                        const rot = getRotationForIndex(q.idx, rand);
+                        drawWrappedElement(asset, q.x + offX, q.y + offY, 0.65, rot, q.fx, q.fy);
+                    });
+                } 
+                else if (state.repeatMode === 'scatter') {
+                    const count = state.scatterCount;
+                    const cols = Math.ceil(Math.sqrt(count));
+                    const rows = Math.ceil(count / cols);
+                    const cellW = tileW / cols;
+                    const cellH = tileH / rows;
+
+                    for (let i = 0; i < count; i++) {
+                        const c = i % cols;
+                        const r = Math.floor(i / cols);
+                        const jx = (c + 0.15 + rand() * 0.7) * cellW;
+                        const jy = (r + 0.15 + rand() * 0.7) * cellH;
+                        const asset = activeAssets[i % activeAssets.length];
+                        const scaleJitter = 1 + (rand() * 2 - 1) * state.scatterScaleVar;
+                        const rot = state.rotationMode === 'fixed'
+                            ? baseRotRad + (rand() * 2 - 1) * 0.35
+                            : getRotationForIndex(i, rand);
+
+                        drawWrappedElement(asset, jx + offX, jy + offY, 0.55 * Math.max(0.25, scaleJitter), rot);
+                    }
+                }
+            }
+
+            // Apply Seamless Vintage Paper Grain & Ink Distress Overlay
+            // Because 128 divides evenly into 256, 512, and 1024 (and repeats seamlessly),
+            // tiling remains 100% continuous across edges!
+            if (state.vintageTexture && !state.transparentBg) {
+                const grainPattern = ctx.createPattern(seamlessGrainTile, 'repeat');
+                if (grainPattern) {
+                    ctx.save();
+                    ctx.globalAlpha = state.textureIntensity;
+                    ctx.fillStyle = grainPattern;
+                    ctx.fillRect(0, 0, tileW, tileH);
+                    ctx.restore();
+                }
+            }
+        }
+
+        // ==========================================
+        // 6. LIVE VIEWPORT CANVAS RENDERING
+        // ==========================================
+        const canvas = document.getElementById('patternCanvas');
+        const ctx = canvas.getContext('2d');
+        const offscreenTile = document.createElement('canvas');
+        const offscreenCtx = offscreenTile.getContext('2d');
+
+        let renderScheduled = false;
+        function requestRender() {
+            if (!renderScheduled) {
+                renderScheduled = true;
+                requestAnimationFrame(() => {
+                    renderViewport();
+                    renderScheduled = false;
+                });
+            }
+        }
+
+        function getPreviewTileDimensions() {
+            // Keep preview unit cleanly divisible by 128px so grain & motifs align identically to export
+            const size = (state.repeatMode === 'grid') ? state.tileSize : Math.round((state.tileSize * 1.5) / 128) * 128 || state.tileSize;
+            return { w: size, h: size };
+        }
+
+        function renderViewport() {
+            const container = document.getElementById('canvasContainer');
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const rect = container.getBoundingClientRect();
+
+            if (rect.width === 0 || rect.height === 0) return;
+
+            if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+                canvas.width = Math.round(rect.width * dpr);
+                canvas.height = Math.round(rect.height * dpr);
+            }
+
+            const { w: tileW, h: tileH } = getPreviewTileDimensions();
+            document.getElementById('tileResolutionLabel').textContent = `Tile Unit: ${tileW} × ${tileH} px`;
+            document.getElementById('mobileTileBadge').textContent = `${state.exportTileSize}×${state.exportTileSize} Seamless`;
+
+            offscreenTile.width = tileW;
+            offscreenTile.height = tileH;
+            renderSingleTile(offscreenCtx, tileW, tileH);
+
+            ctx.save();
+            ctx.scale(dpr, dpr);
+            ctx.clearRect(0, 0, rect.width, rect.height);
+
+            const centerX = rect.width / 2 + state.panX;
+            const centerY = rect.height / 2 + state.panY;
+
+            ctx.translate(centerX, centerY);
+            ctx.scale(state.zoom, state.zoom);
+
+            const pattern = ctx.createPattern(offscreenTile, 'repeat');
+            if (pattern) {
+                const halfVisW = (rect.width / 2) / state.zoom + Math.abs(state.panX / state.zoom) + tileW * 2;
+                const halfVisH = (rect.height / 2) / state.zoom + Math.abs(state.panY / state.zoom) + tileH * 2;
+
+                const originX = -tileW / 2;
+                const originY = -tileH / 2;
+
+                ctx.save();
+                ctx.translate(originX, originY);
+                ctx.fillStyle = pattern;
+                ctx.fillRect(
+                    -Math.ceil(halfVisW / tileW) * tileW,
+                    -Math.ceil(halfVisH / tileH) * tileH,
+                    Math.ceil((halfVisW * 2) / tileW) * tileW + tileW * 2,
+                    Math.ceil((halfVisH * 2) / tileH) * tileH + tileH * 2
+                );
+                ctx.restore();
+            }
+
+            // Optional Single Tile Boundary Overlay (Crisp Espresso Ink & Tomato Dash)
+            if (state.showTileBoundary) {
+                const bx = -tileW / 2;
+                const by = -tileH / 2;
+
+                ctx.save();
+                ctx.strokeStyle = 'rgba(239, 229, 206, 0.75)';
+                ctx.lineWidth = 3 / state.zoom;
+                ctx.strokeRect(bx, by, tileW, tileH);
+
+                ctx.strokeStyle = '#C83728';
+                ctx.lineWidth = 2 / state.zoom;
+                ctx.setLineDash([7 / state.zoom, 4 / state.zoom]);
+                ctx.strokeRect(bx, by, tileW, tileH);
+                ctx.restore();
+            }
+
+            ctx.restore();
+        }
+
+        // ==========================================
+        // 7. ASSET UPLOAD & LIST UI MANAGEMENT
+        // ==========================================
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                if (!file.type.startsWith('image/')) {
+                    showToast('Please select a PNG, SVG, or WebP image.');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const rawImg = new Image();
+                    rawImg.onload = async () => {
+                        const optimizedImg = await optimizeUploadedImage(rawImg, 640);
+                        state.assets.unshift({
+                            id: 'upload_' + Math.random().toString(36).substr(2, 9),
+                            name: file.name.replace(/\.[^/.]+$/, ''),
+                            img: optimizedImg,
+                            active: true,
+                            scale: 1.0
+                        });
+                        renderAssetList();
+                        requestRender();
+                        showToast(`Stamped "${file.name}" onto press!`);
+                    };
+                    rawImg.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderAssetList() {
+            const listEl = document.getElementById('assetList');
+            const activeCount = state.assets.filter(a => a.active).length;
+            document.getElementById('activeCountBadge').textContent = `${activeCount} Active`;
+
+            if (state.assets.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-6 px-3 rounded-xl border-2 border-dashed border-retro-ink/40 bg-retro-cream/60 text-xs font-medium text-retro-inkSoft">
+                        No stamps on plate. Tap above to upload a PNG or tap "+ Retro Presets".
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = '';
+            state.assets.forEach((asset) => {
+                const card = document.createElement('div');
+                card.className = `p-3 rounded-xl border-2 border-retro-ink transition-all ${asset.active ? 'bg-retro-cream shadow-press-sm' : 'bg-retro-kraft/60 opacity-65'}`;
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" ${asset.active ? 'checked' : ''} class="asset-toggle w-5 h-5 rounded border-2 border-retro-ink accent-retro-tomato cursor-pointer shrink-0">
+                        <div class="w-11 h-11 rounded-lg asset-thumb-bg border-2 border-retro-ink flex items-center justify-center p-1 shrink-0 overflow-hidden">
+                            <img src="${asset.img.src}" alt="${asset.name}" class="max-w-full max-h-full object-contain">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-extrabold text-retro-ink truncate" title="${asset.name}">${asset.name}</div>
+                            <div class="text-[10px] text-retro-inkSoft font-mono">${asset.img.width}×${asset.img.height}px</div>
+                        </div>
+                        <button class="asset-delete min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg bg-retro-parchment border border-retro-ink text-retro-ink hover:bg-retro-tomato hover:text-retro-cream transition-colors" title="Remove stamp">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="mt-2 pt-1.5 border-t border-retro-ink/20 flex items-center gap-2.5">
+                        <span class="text-[11px] font-bold text-retro-inkSoft w-10">Size</span>
+                        <input type="range" min="20" max="200" value="${Math.round(asset.scale * 100)}" class="asset-scale flex-1">
+                        <span class="asset-scale-label text-[11px] font-mono font-bold text-retro-tomato w-9 text-right">${Math.round(asset.scale * 100)}%</span>
+                    </div>
+                `;
+
+                card.querySelector('.asset-toggle').addEventListener('change', (e) => {
+                    asset.active = e.target.checked;
+                    renderAssetList();
+                    requestRender();
+                });
+
+                card.querySelector('.asset-delete').addEventListener('click', () => {
+                    state.assets = state.assets.filter(a => a.id !== asset.id);
+                    renderAssetList();
+                    requestRender();
+                });
+
+                const scaleSlider = card.querySelector('.asset-scale');
+                const scaleLabel = card.querySelector('.asset-scale-label');
+                scaleSlider.addEventListener('input', (e) => {
+                    const val = parseInt(e.target.value, 10);
+                    asset.scale = val / 100;
+                    scaleLabel.textContent = `${val}%`;
+                    requestRender();
+                });
+
+                listEl.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // 8. COMPACT SEAMLESS TILE & SHEET EXPORTS
+        // ==========================================
+        function triggerDownload(dataUrl, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = dataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function buildCompactTileCanvas() {
+            const dim = state.exportTileSize;
+            const expCanvas = document.createElement('canvas');
+            expCanvas.width = dim;
+            expCanvas.height = dim;
+            const expCtx = expCanvas.getContext('2d');
+            renderSingleTile(expCtx, dim, dim);
+            return expCanvas;
+        }
+
+        document.getElementById('downloadTileBtn').addEventListener('click', () => {
+            const expCanvas = buildCompactTileCanvas();
+            const dim = expCanvas.width;
+            triggerDownload(expCanvas.toDataURL('image/png'), `muschi-pattern-tile-${dim}x${dim}.png`);
+            showToast(`Saved Muschi Tile (${dim}×${dim}px)`);
+        });
+
+        const shareTileBtn = document.getElementById('shareTileBtn');
+        if (navigator.canShare) {
+            shareTileBtn.classList.remove('hidden');
+            shareTileBtn.classList.add('flex');
+            shareTileBtn.addEventListener('click', async () => {
+                const expCanvas = buildCompactTileCanvas();
+                const dim = expCanvas.width;
+                expCanvas.toBlob(async (blob) => {
+                    if (!blob) return;
+                    const file = new File([blob], `muschi-pattern-tile-${dim}x${dim}.png`, { type: 'image/png' });
+                    if (navigator.canShare({ files: [file] })) {
+                        try {
+                            await navigator.share({
+                                files: [file],
+                                title: 'Muschi Pattern Seamless Tile',
+                            });
+                        } catch (err) {
+                            // User cancelled share sheet
+                        }
+                    } else {
+                        triggerDownload(expCanvas.toDataURL('image/png'), `muschi-pattern-tile-${dim}x${dim}.png`);
+                    }
+                }, 'image/png');
+            });
+        }
+
+        document.getElementById('downloadSheetBtn').addEventListener('click', () => {
+            const sheetW = Math.min(4096, Math.max(64, parseInt(document.getElementById('exportWidth').value, 10) || 1080));
+            const sheetH = Math.min(4096, Math.max(64, parseInt(document.getElementById('exportHeight').value, 10) || 1920));
+
+            const tileBuf = buildCompactTileCanvas();
+
+            const sheetCanvas = document.createElement('canvas');
+            sheetCanvas.width = sheetW;
+            sheetCanvas.height = sheetH;
+            const sheetCtx = sheetCanvas.getContext('2d');
+
+            const pattern = sheetCtx.createPattern(tileBuf, 'repeat');
+            if (pattern) {
+                sheetCtx.fillStyle = pattern;
+                sheetCtx.fillRect(0, 0, sheetW, sheetH);
+            }
+
+            triggerDownload(sheetCanvas.toDataURL('image/png'), `muschi-pattern-sheet-${sheetW}x${sheetH}.png`);
+            showToast(`Saved Muschi Sheet (${sheetW}×${sheetH}px)`);
+        });
+
+        // ==========================================
+        // 9. UI CONTROLS & EVENT WIRING
+        // ==========================================
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('-translate-y-16', 'opacity-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('-translate-y-16', 'opacity-0');
+            }, 2500);
+        }
+
+        function switchTab(target) {
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                const isTarget = b.dataset.tab === target;
+                b.classList.toggle('active', isTarget);
+                if (isTarget) {
+                    b.classList.add('bg-retro-tomato', 'text-retro-cream', 'shadow-press-sm');
+                    b.classList.remove('bg-retro-cream', 'text-retro-ink', 'text-retro-cobalt');
+                } else {
+                    b.classList.remove('bg-retro-tomato', 'text-retro-cream', 'shadow-press-sm');
+                    b.classList.add('bg-retro-cream');
+                    b.classList.add(b.dataset.tab === 'export' ? 'text-retro-cobalt' : 'text-retro-ink');
+                }
+            });
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById(`tab-${target}`).classList.remove('hidden');
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById('quickExportHeaderBtn').addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar.classList.contains('hidden')) {
+                sidebar.classList.remove('hidden');
+                setTimeout(requestRender, 310);
+            }
+            switchTab('export');
+        });
+
+        document.querySelectorAll('.tile-export-preset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tile-export-preset').forEach(b => {
+                    b.classList.remove('active', 'bg-retro-tomato', 'text-retro-cream', 'shadow-press-sm');
+                    b.classList.add('bg-retro-parchment', 'text-retro-ink');
+                });
+                btn.classList.add('active', 'bg-retro-tomato', 'text-retro-cream', 'shadow-press-sm');
+                btn.classList.remove('bg-retro-parchment', 'text-retro-ink');
+                state.exportTileSize = parseInt(btn.dataset.tilesize, 10);
+                requestRender();
+            });
+        });
+
+        document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('hidden');
+            setTimeout(requestRender, 310);
+        });
+
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+            fileInput.value = '';
+        });
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('bg-retro-ochre/30');
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('bg-retro-ochre/30');
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('bg-retro-ochre/30');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        document.getElementById('restoreSamplesBtn').addEventListener('click', () => {
+            loadBuiltInSamples();
+            showToast('Retro Muschi stamps added!');
+        });
+
+        // Repeat Mode Buttons
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.mode-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-retro-tomato', 'text-retro-cream', 'shadow-press-sm');
+                    b.classList.add('bg-retro-cream', 'text-retro-ink');
+                    const sub = b.querySelector('div:nth-child(2)');
+                    if (sub) {
+                        sub.classList.remove('opacity-90');
+                        sub.classList.add('text-retro-inkSoft');
+                    }
+                });
+                btn.classList.add('active', 'bg-retro-tomato', 'text-retro-cream', 'shadow-press-sm');
+                btn.classList.remove('bg-retro-cream', 'text-retro-ink');
+                const activeSub = btn.querySelector('div:nth-child(2)');
+                if (activeSub) {
+                    activeSub.classList.add('opacity-90');
+                    activeSub.classList.remove('text-retro-inkSoft');
+                }
+
+                state.repeatMode = btn.dataset.mode;
+                const scatterPanel = document.getElementById('scatterControls');
+                if (state.repeatMode === 'scatter') {
+                    scatterPanel.classList.remove('hidden');
+                } else {
+                    scatterPanel.classList.add('hidden');
+                }
+                requestRender();
+            });
+        });
+
+        // Sliders Binding
+        function bindSlider(id, valId, stateKey, transformFn, formatFn) {
+            const slider = document.getElementById(id);
+            const label = document.getElementById(valId);
+            slider.addEventListener('input', () => {
+                const raw = parseFloat(slider.value);
+                state[stateKey] = transformFn ? transformFn(raw) : raw;
+                label.textContent = formatFn(raw);
+                requestRender();
+            });
+        }
+
+        bindSlider('tileSize', 'tileSizeVal', 'tileSize', v => v, v => `${v} px`);
+        bindSlider('globalScale', 'globalScaleVal', 'globalScale', v => v / 100, v => `${v}%`);
+        bindSlider('rotation', 'rotationVal', 'rotation', v => v, v => `${v}°`);
+        bindSlider('offsetX', 'offsetXVal', 'offsetX', v => v, v => `${v}%`);
+        bindSlider('offsetY', 'offsetYVal', 'offsetY', v => v, v => `${v}%`);
+        bindSlider('scatterCount', 'scatterCountVal', 'scatterCount', v => v, v => `${v}`);
+        bindSlider('scatterScaleVar', 'scatterScaleVarVal', 'scatterScaleVar', v => v / 100, v => `${v}%`);
+        bindSlider('textureIntensity', 'textureIntensityVal', 'textureIntensity', v => v / 100, v => `${v}%`);
+
+        document.getElementById('rotationMode').addEventListener('change', (e) => {
+            state.rotationMode = e.target.value;
+            requestRender();
+        });
+
+        document.getElementById('shuffleSeedBtn').addEventListener('click', () => {
+            state.scatterSeed = Math.floor(Math.random() * 100000);
+            requestRender();
+        });
+
+        // Group Reset Buttons
+        document.querySelectorAll('.reset-group-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const group = btn.dataset.reset;
+                if (group === 'tile') {
+                    state.tileSize = 256;
+                    state.globalScale = 0.65;
+                    document.getElementById('tileSize').value = 256;
+                    document.getElementById('tileSizeVal').textContent = '256 px';
+                    document.getElementById('globalScale').value = 65;
+                    document.getElementById('globalScaleVal').textContent = '65%';
+                } else if (group === 'rotation') {
+                    state.rotation = 0;
+                    state.rotationMode = 'fixed';
+                    document.getElementById('rotation').value = 0;
+                    document.getElementById('rotationVal').textContent = '0°';
+                    document.getElementById('rotationMode').value = 'fixed';
+                } else if (group === 'offset') {
+                    state.offsetX = 0;
+                    state.offsetY = 0;
+                    document.getElementById('offsetX').value = 0;
+                    document.getElementById('offsetXVal').textContent = '0%';
+                    document.getElementById('offsetY').value = 0;
+                    document.getElementById('offsetYVal').textContent = '0%';
+                }
+                requestRender();
+            });
+        });
+
+        // Vintage Paper Grain Toggle & Quick Pill Sync
+        const vintageTextureToggle = document.getElementById('vintageTextureToggle');
+        const quickGrainPillBtn = document.getElementById('quickGrainPillBtn');
+        const textureIntensityRow = document.getElementById('textureIntensityRow');
+
+        function updateGrainUI() {
+            vintageTextureToggle.checked = state.vintageTexture;
+            if (state.vintageTexture) {
+                quickGrainPillBtn.classList.add('bg-retro-ochre', 'text-retro-ink');
+                quickGrainPillBtn.classList.remove('bg-retro-cream', 'text-retro-inkSoft');
+                quickGrainPillBtn.innerHTML = '<span>Grain: ON</span>';
+                textureIntensityRow.classList.remove('opacity-40', 'pointer-events-none');
+            } else {
+                quickGrainPillBtn.classList.remove('bg-retro-ochre', 'text-retro-ink');
+                quickGrainPillBtn.classList.add('bg-retro-cream', 'text-retro-inkSoft');
+                quickGrainPillBtn.innerHTML = '<span>Grain: OFF</span>';
+                textureIntensityRow.classList.add('opacity-40', 'pointer-events-none');
+            }
+            requestRender();
+        }
+
+        vintageTextureToggle.addEventListener('change', (e) => {
+            state.vintageTexture = e.target.checked;
+            updateGrainUI();
+        });
+        quickGrainPillBtn.addEventListener('click', () => {
+            state.vintageTexture = !state.vintageTexture;
+            updateGrainUI();
+        });
+
+        // Background Color & Retro Palettes
+        const bgColorPicker = document.getElementById('bgColorPicker');
+        const bgColorHex = document.getElementById('bgColorHex');
+        const transparentToggle = document.getElementById('transparentBgToggle');
+        const bgColorSection = document.getElementById('bgColorSection');
+
+        function setBgColor(hex) {
+            state.bgColor = hex;
+            bgColorPicker.value = hex;
+            bgColorHex.value = hex.toUpperCase();
+            if (state.transparentBg) {
+                state.transparentBg = false;
+                transparentToggle.checked = false;
+                bgColorSection.classList.remove('opacity-40', 'pointer-events-none');
+            }
+            requestRender();
+        }
+
+        bgColorPicker.addEventListener('input', (e) => setBgColor(e.target.value));
+        bgColorHex.addEventListener('change', (e) => {
+            let val = e.target.value.trim();
+            if (!val.startsWith('#')) val = '#' + val;
+            if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+                setBgColor(val);
+            }
+        });
+
+        transparentToggle.addEventListener('change', (e) => {
+            state.transparentBg = e.target.checked;
+            if (state.transparentBg) {
+                bgColorSection.classList.add('opacity-40', 'pointer-events-none');
+            } else {
+                bgColorSection.classList.remove('opacity-40', 'pointer-events-none');
+            }
+            requestRender();
+        });
+
+        const paletteGrid = document.getElementById('paletteGrid');
+        curatedPalettes.forEach(item => {
+            const swatch = document.createElement('button');
+            swatch.className = 'w-full aspect-square min-h-[38px] rounded-lg border-2 border-retro-ink shadow-press-sm hover:scale-105 active:scale-95 transition-transform';
+            swatch.style.backgroundColor = item.hex;
+            swatch.title = `${item.name} (${item.hex})`;
+            swatch.addEventListener('click', () => setBgColor(item.hex));
+            paletteGrid.appendChild(swatch);
+        });
+
+        // Tile Boundary Toggles
+        const headerBoundaryBtn = document.getElementById('toggleBoundaryBtn');
+        const sidebarBoundaryCheck = document.getElementById('sidebarBoundaryCheck');
+
+        function updateBoundaryUI() {
+            sidebarBoundaryCheck.checked = state.showTileBoundary;
+            if (state.showTileBoundary) {
+                headerBoundaryBtn.classList.add('bg-retro-cream', 'text-retro-ink');
+                headerBoundaryBtn.classList.remove('bg-retro-parchment', 'opacity-75');
+            } else {
+                headerBoundaryBtn.classList.remove('bg-retro-cream');
+                headerBoundaryBtn.classList.add('bg-retro-parchment', 'opacity-75');
+            }
+            requestRender();
+        }
+
+        headerBoundaryBtn.addEventListener('click', () => {
+            state.showTileBoundary = !state.showTileBoundary;
+            updateBoundaryUI();
+        });
+        sidebarBoundaryCheck.addEventListener('change', (e) => {
+            state.showTileBoundary = e.target.checked;
+            updateBoundaryUI();
+        });
+
+        // Global Reset Settings
+        document.getElementById('resetAllBtn').addEventListener('click', () => {
+            state.tileSize = 256;
+            state.globalScale = 0.65;
+            state.rotation = 0;
+            state.rotationMode = 'fixed';
+            state.offsetX = 0;
+            state.offsetY = 0;
+            state.zoom = 1.0;
+            state.panX = 0;
+            state.panY = 0;
+
+            document.getElementById('tileSize').value = 256;
+            document.getElementById('tileSizeVal').textContent = '256 px';
+            document.getElementById('globalScale').value = 65;
+            document.getElementById('globalScaleVal').textContent = '65%';
+            document.getElementById('rotation').value = 0;
+            document.getElementById('rotationVal').textContent = '0°';
+            document.getElementById('rotationMode').value = 'fixed';
+            document.getElementById('offsetX').value = 0;
+            document.getElementById('offsetXVal').textContent = '0%';
+            document.getElementById('offsetY').value = 0;
+            document.getElementById('offsetYVal').textContent = '0%';
+            updateZoomLabel();
+            requestRender();
+            showToast('Press settings reset');
+        });
+
+        // ==========================================
+        // 10. INTERACTIVE CANVAS PAN, PINCH-TO-ZOOM & DOUBLE-TAP RESET
+        // ==========================================
+        const canvasContainer = document.getElementById('canvasContainer');
+        let isPanning = false;
+        let lastMouseX = 0;
+        let lastMouseY = 0;
+        let initialPinchDist = null;
+        let initialPinchZoom = 1.0;
+        let lastTapTime = 0;
+
+        function updateZoomLabel() {
+            document.getElementById('zoomLevelText').textContent = `${Math.round(state.zoom * 100)}%`;
+        }
+
+        function setZoom(newZoom) {
+            state.zoom = Math.min(4.0, Math.max(0.25, newZoom));
+            updateZoomLabel();
+            requestRender();
+        }
+
+        function resetCameraView() {
+            state.zoom = 1.0;
+            state.panX = 0;
+            state.panY = 0;
+            updateZoomLabel();
+            requestRender();
+        }
+
+        document.getElementById('zoomInBtn').addEventListener('click', () => setZoom(state.zoom + 0.15));
+        document.getElementById('zoomOutBtn').addEventListener('click', () => setZoom(state.zoom - 0.15));
+        document.getElementById('resetViewBtn').addEventListener('click', resetCameraView);
+
+        canvasContainer.addEventListener('dblclick', resetCameraView);
+
+        canvasContainer.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? 0.1 : -0.1;
+            setZoom(state.zoom + delta);
+        }, { passive: false });
+
+        canvasContainer.addEventListener('mousedown', (e) => {
+            isPanning = true;
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isPanning) return;
+            state.panX += e.clientX - lastMouseX;
+            state.panY += e.clientY - lastMouseY;
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+            requestRender();
+        });
+
+        window.addEventListener('mouseup', () => {
+            isPanning = false;
+        });
+
+        function getTouchDistance(t1, t2) {
+            const dx = t1.clientX - t2.clientX;
+            const dy = t1.clientY - t2.clientY;
+            return Math.hypot(dx, dy);
+        }
+
+        canvasContainer.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+                const now = Date.now();
+                if (now - lastTapTime < 280) {
+                    resetCameraView();
+                    lastTapTime = 0;
+                    return;
+                }
+                lastTapTime = now;
+
+                isPanning = true;
+                initialPinchDist = null;
+                lastMouseX = e.touches[0].clientX;
+                lastMouseY = e.touches[0].clientY;
+            } else if (e.touches.length === 2) {
+                isPanning = false;
+                initialPinchDist = getTouchDistance(e.touches[0], e.touches[1]);
+                initialPinchZoom = state.zoom;
+            }
+        }, { passive: true });
+
+        canvasContainer.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 1 && isPanning) {
+                state.panX += e.touches[0].clientX - lastMouseX;
+                state.panY += e.touches[0].clientY - lastMouseY;
+                lastMouseX = e.touches[0].clientX;
+                lastMouseY = e.touches[0].clientY;
+                requestRender();
+            } else if (e.touches.length === 2 && initialPinchDist) {
+                const currentDist = getTouchDistance(e.touches[0], e.touches[1]);
+                const scaleFactor = currentDist / initialPinchDist;
+                setZoom(initialPinchZoom * scaleFactor);
+            }
+        }, { passive: true });
+
+        canvasContainer.addEventListener('touchend', (e) => {
+            if (e.touches.length === 0) {
+                isPanning = false;
+                initialPinchDist = null;
+            } else if (e.touches.length === 1) {
+                initialPinchDist = null;
+                isPanning = true;
+                lastMouseX = e.touches[0].clientX;
+                lastMouseY = e.touches[0].clientY;
+            }
+        });
+
+        document.getElementById('sheetPresetSelect').addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (val !== 'custom') {
+                const [w, h] = val.split('x');
+                document.getElementById('exportWidth').value = w;
+                document.getElementById('exportHeight').value = h;
+            }
+        });
+
+        // ==========================================
+        // 11. INITIALIZATION
+        // ==========================================
+        window.addEventListener('resize', requestRender);
+        window.onload = () => {
+            loadBuiltInSamples();
+        };
+    </script>
+</body>
+</html>
